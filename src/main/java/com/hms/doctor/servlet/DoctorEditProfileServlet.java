@@ -39,16 +39,16 @@ public class DoctorEditProfileServlet extends HttpServlet {
 
 			boolean f = docDAO.editDoctorProfile(doctor);
 
-			HttpSession session = req.getSession();
+			HttpSession session = req.getSession(true);
 
 			if (f == true) {
 				Doctor updateDoctorObj = docDAO.getDoctorById(id);
-				session.setAttribute("successMsgForD", "Doctor update Successfully");
-				session.setAttribute("doctorObj", updateDoctorObj); // over ride or update old session value to new updated doctor value.
+				session.setAttribute("successMsgForD", "Doctor update Successfully"); // Managed by Spring Session Redis
+				session.setAttribute("doctorObj", updateDoctorObj); // Managed by Spring Session Redis
 				resp.sendRedirect("doctor/edit_profile.jsp");
 
 			} else {
-				session.setAttribute("errorMsgForD", "Something went wrong on server!");
+				session.setAttribute("errorMsgForD", "Something went wrong on server!"); // Managed by Spring Session Redis
 				resp.sendRedirect("doctor/edit_profile.jsp");
 			}
 

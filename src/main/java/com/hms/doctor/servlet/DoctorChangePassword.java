@@ -24,24 +24,24 @@ public class DoctorChangePassword extends HttpServlet {
 
 		DoctorDAO doctorDAO = new DoctorDAO(DBConnection.getConn());
 
-		HttpSession session = req.getSession();
+		HttpSession session = req.getSession(true);
 
 		if (doctorDAO.checkOldPassword(doctorId, oldPassword)) {
 
 			if (doctorDAO.changePassword(doctorId, newPassword)) {
 				
-				session.setAttribute("successMsg", "Password change successfully.");
+				session.setAttribute("successMsg", "Password change successfully."); // Managed by Spring Session Redis
 				resp.sendRedirect("doctor/edit_profile.jsp");
 
 			} else {
 				
-				session.setAttribute("errorMsg", "Something went wrong on server!");
+				session.setAttribute("errorMsg", "Something went wrong on server!"); // Managed by Spring Session Redis
 				resp.sendRedirect("doctor/edit_profile.jsp");
 
 			}
 
 		} else {
-			session.setAttribute("errorMsg", "Old Password not match");
+			session.setAttribute("errorMsg", "Old Password not match"); // Managed by Spring Session Redis
 			resp.sendRedirect("doctor/edit_profile.jsp");
 
 		}

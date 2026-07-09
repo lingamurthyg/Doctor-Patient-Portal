@@ -27,16 +27,16 @@ public class UpdateStatus extends HttpServlet{
 		 AppointmentDAO appDAO = new AppointmentDAO(DBConnection.getConn());
 		 boolean f = appDAO.updateDrAppointmentCommentStatus(id, doctorId, comment);
 		 
-		 HttpSession session = req.getSession();
+		HttpSession session = req.getSession(true);
 		 
 		 
 		 if(f == true) {
-			 session.setAttribute("successMsg", "Comment updated");
+			 session.setAttribute("successMsg", "Comment updated"); // Managed by Spring Session Redis
 			 resp.sendRedirect("doctor/patient.jsp");
 			 
 		 }else {
 			 
-			 session.setAttribute("errorMsg", "Something went wrong on server!");
+			 session.setAttribute("errorMsg", "Something went wrong on server!"); // Managed by Spring Session Redis
 			 resp.sendRedirect("doctor/patient.jsp");
 			 
 		 }

@@ -22,17 +22,17 @@ public class UserLoginServlet extends HttpServlet {
 		String email = req.getParameter("email");
 		String password = req.getParameter("password");
 		
-		HttpSession session = req.getSession();
+		HttpSession session = req.getSession(true);
 		
 		UserDAO userDAO = new UserDAO(DBConnection.getConn());
 		User user = userDAO.loginUser(email, password);
 		
 		if (user!=null) {
-			session.setAttribute("userObj",user);
+			session.setAttribute("userObj",user); // Managed by Spring Session Redis
 			resp.sendRedirect("index.jsp"); 
 		}
 		else {
-			session.setAttribute("errorMsg","Invalid email or password");
+			session.setAttribute("errorMsg","Invalid email or password"); // Managed by Spring Session Redis
 			resp.sendRedirect("user_login.jsp"); 
 		}
 	}

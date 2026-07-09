@@ -37,15 +37,14 @@ public class DoctorServlet extends HttpServlet{
 			
 			boolean f = docDAO.registerDoctor(doctor);
 
-			HttpSession session = req.getSession();
+			HttpSession session = req.getSession(true);
 			
 			if(f==true) {
-				session.setAttribute("successMsg", "Doctor added Successfully");
+				session.setAttribute("successMsg", "Doctor added Successfully"); // Managed by Spring Session Redis
 				resp.sendRedirect("admin/doctor.jsp");
 				
-			}
-			else {
-				session.setAttribute("errorMsg", "Something went wrong on server!");
+			} else {
+				session.setAttribute("errorMsg", "Something went wrong on server!"); // Managed by Spring Session Redis
 				resp.sendRedirect("admin/doctor.jsp");
 			}
 			

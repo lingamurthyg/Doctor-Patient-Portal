@@ -15,9 +15,9 @@ public class DoctorLogoutServlet extends HttpServlet{
 	@Override
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		
-		HttpSession session = req.getSession();
-		session.removeAttribute("doctorObj");
-		session.setAttribute("successMsg", "Doctor Logout Successfully.");
+		HttpSession session = req.getSession(true);
+		session.removeAttribute("doctorObj"); // Managed by Spring Session Redis
+		session.setAttribute("successMsg", "Doctor Logout Successfully."); // Managed by Spring Session Redis
 		resp.sendRedirect("doctor_login.jsp");
 	}
 	

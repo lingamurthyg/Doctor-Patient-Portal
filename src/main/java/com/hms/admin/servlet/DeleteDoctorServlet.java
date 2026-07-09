@@ -22,16 +22,16 @@ public class DeleteDoctorServlet extends HttpServlet {
 		int id = Integer.parseInt(req.getParameter("id"));
 		
 		DoctorDAO docDAO = new DoctorDAO(DBConnection.getConn());
-		HttpSession session = req.getSession();
+		HttpSession session = req.getSession(true);
 		
 		boolean f = docDAO.deleteDoctorById(id);
 		
 		if(f==true) {
-			session.setAttribute("successMsg", "Doctor Deleted Successfully.");
+			session.setAttribute("successMsg", "Doctor Deleted Successfully."); // Managed by Spring Session Redis
 			resp.sendRedirect("admin/view_doctor.jsp");
 		}
 		else {
-			session.setAttribute("errorMsg", "Something went wrong on server!");
+			session.setAttribute("errorMsg", "Something went wrong on server!"); // Managed by Spring Session Redis
 			resp.sendRedirect("admin/view_doctor.jsp");
 		}
 	}

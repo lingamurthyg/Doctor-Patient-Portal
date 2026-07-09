@@ -23,14 +23,13 @@ public class SpecialistServlet extends HttpServlet{
 		SpecialistDAO specialistDAO = new SpecialistDAO(DBConnection.getConn());
 		boolean f = specialistDAO.addSpecialist(specialistName);
 		
-		HttpSession session = req.getSession();
+		HttpSession session = req.getSession(true);
 		
 		if (f==true) {
-			session.setAttribute("successMsg", "Specialist added Successfully.");
+			session.setAttribute("successMsg", "Specialist added Successfully."); // Managed by Spring Session Redis
 			resp.sendRedirect("admin/index.jsp");
-			
 		} else {
-			session.setAttribute("errorMsg", "Something went wrong on server");
+			session.setAttribute("errorMsg", "Something went wrong on server"); // Managed by Spring Session Redis
 			resp.sendRedirect("admin/index.jsp");
 		}
 	}

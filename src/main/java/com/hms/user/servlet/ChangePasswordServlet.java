@@ -26,24 +26,24 @@ public class ChangePasswordServlet extends HttpServlet{
 		//boolean f = uDAO.checkOldPassword(userId, oldPassword);
 		
 		
-		HttpSession session = req.getSession();
+		HttpSession session = req.getSession(true);
 		
 		if(uDAO.checkOldPassword(userId, oldPassword)) {
 			
 			if(uDAO.changePassword(userId, newPassword)) {
 				
-				session.setAttribute("successMsg", "Password Change Successfully.");
+				session.setAttribute("successMsg", "Password Change Successfully."); // Managed by Spring Session Redis
 				resp.sendRedirect("change_password.jsp");
 				
 			}else {
 				
-				session.setAttribute("errorMsg", "Something wrong on server!");
+				session.setAttribute("errorMsg", "Something wrong on server!"); // Managed by Spring Session Redis
 				resp.sendRedirect("change_password.jsp");
 				
 			}
 			
 		}else {
-			session.setAttribute("errorMsg", "Old password incorrect");
+			session.setAttribute("errorMsg", "Old password incorrect"); // Managed by Spring Session Redis
 			resp.sendRedirect("change_password.jsp");
 		}
 		

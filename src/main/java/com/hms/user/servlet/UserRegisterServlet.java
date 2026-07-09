@@ -32,27 +32,26 @@ public class UserRegisterServlet extends HttpServlet {
 
 			// Set all data to User Entity
 			User user = new User(fullName, email, password);
-
+			HttpSession session = req.getSession(true);
 			// Create Connection with DB
 			UserDAO userDAO = new UserDAO(DBConnection.getConn());
 			
 			//get session
-			HttpSession session = req.getSession();
+			// session.setAttribute("successMsg", "Register Successfully"); // Managed by Spring Session Redis
 			
 
 			// call userRegister() and pass user object to insert or save user into DB.
 			boolean f = userDAO.userRegister(user); // userRegister() method return boolean type value
 
 			if (f == true) {
-
-				session.setAttribute("successMsg", "Register Successfully");
+				session.setAttribute("successMsg", "Register Successfully"); // Managed by Spring Session Redis
 				resp.sendRedirect("signup.jsp");//which page you want to show this msg
 				//System.out.println("register successfull");
 				// out.println("success");
 
 			} else {
 				
-				session.setAttribute("errorMsg", "Something went wrong!");
+				session.setAttribute("errorMsg", "Something went wrong!"); // Managed by Spring Session Redis
 				resp.sendRedirect("signup.jsp");//which page you want to show this msg
 				
 				//System.out.println("Error! Something went wrong");

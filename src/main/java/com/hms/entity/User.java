@@ -62,21 +62,13 @@ public class User {
 
 	public String getPassword() {
 		return password;
-	}
-
-
-	public void setPassword(String password) {
-		this.password = password;
-	}
-
-
+	
 	@Override
 	public String toString() {
-		return "User [id=" + id + ", fullName=" + fullName + ", email=" + email + ", password=" + password + "]";
+		return "User [id=" + id + ", fullName=" + fullName + ", email=" + email + ", password=********]";
 	}
-	
-	
-	
+
+		return "User [id=" + id + ", fullName=" + fullName + ", email=" + email + ", password=********]";
 	
 	
 	

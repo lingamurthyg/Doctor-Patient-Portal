@@ -15,11 +15,10 @@ public class AdminLogoutServlet extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		
-		//get session means get "adminObj" and remove it, logout done!
-		HttpSession session = req.getSession();
-		session.removeAttribute("adminObj");
+		HttpSession session = req.getSession(true);
+		session.removeAttribute("adminObj"); // Managed by Spring Session Redis
 		//show message after logout
-		session.setAttribute("successMsg", "Admin Logout Successfully");
+		session.setAttribute("successMsg", "Admin Logout Successfully"); // Managed by Spring Session Redis
 		resp.sendRedirect("admin_login.jsp");
 		
 		

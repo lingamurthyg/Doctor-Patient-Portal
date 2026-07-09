@@ -26,7 +26,7 @@ public class DoctorLoginServlet extends HttpServlet {
 		String password = req.getParameter("password");
 
 		//create session
-		HttpSession session = req.getSession();
+		HttpSession session = req.getSession(true);
 
 		//create DB connection
 		DoctorDAO docDAO = new DoctorDAO(DBConnection.getConn());
@@ -37,11 +37,11 @@ public class DoctorLoginServlet extends HttpServlet {
 		if (doctor != null) {
 			//means doctor is valid or exist
 			//then store particular logged in doctor object in session
-			session.setAttribute("doctorObj", doctor);
+			session.setAttribute("doctorObj", doctor); // Managed by Spring Session Redis
 			//and redirect the particular doctor index page which is reside doctor folder
 			resp.sendRedirect("doctor/index.jsp");//doctor index means dashboard of doctors
 		} else {
-			session.setAttribute("errorMsg", "Invalid email or password");
+			session.setAttribute("errorMsg", "Invalid email or password"); // Managed by Spring Session Redis
 			resp.sendRedirect("doctor_login.jsp");
 		}
 

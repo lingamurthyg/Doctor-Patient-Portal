@@ -37,18 +37,18 @@ public class AppointmentServlet extends HttpServlet{
 	boolean f = appointmentDAO.addAppointment(appointment);
 	
 	//get session
-	HttpSession session = req.getSession();
+	HttpSession session = req.getSession(true);
 	
 	if(f==true) {
 		
-		session.setAttribute("successMsg", "Appointment is recorded Successfully.");
+		session.setAttribute("successMsg", "Appointment is recorded Successfully."); // Managed by Spring Session Redis
 		resp.sendRedirect("user_appointment.jsp");
 		
 		
 	}
 	else {
 		
-		session.setAttribute("errorMsg", "Something went wrong on server!");
+		session.setAttribute("errorMsg", "Something went wrong on server!"); // Managed by Spring Session Redis
 		resp.sendRedirect("user_appointment.jsp");
 		
 	}

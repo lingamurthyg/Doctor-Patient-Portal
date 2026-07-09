@@ -15,9 +15,9 @@ public class UserLogoutServlet extends HttpServlet {
 	@Override
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		
-		HttpSession session = req.getSession();
-		session.removeAttribute("userObj");
-		session.setAttribute("successMsg", "User Logout Successfully.");
+		HttpSession session = req.getSession(true);
+		session.removeAttribute("userObj"); // Managed by Spring Session Redis
+		session.setAttribute("successMsg", "User Logout Successfully."); // Managed by Spring Session Redis
 		resp.sendRedirect("user_login.jsp");
 		
 	}
